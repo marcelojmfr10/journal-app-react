@@ -1,35 +1,56 @@
-
-import { useMemo, useState } from "react"
-import { Box, TextField, Typography, Grid2, Button, Link, Alert } from "@mui/material"
-import { Link as RouterLink } from "react-router"
-import { AuthLayout } from "../layout/AuthLayout"
-import { useForm } from "../../hooks"
-import { useDispatch, useSelector } from "react-redux"
-import { startCreatingUserWithEmailPassword } from "../../store/auth"
+import { useMemo, useState } from "react";
+import {
+  Box,
+  TextField,
+  Typography,
+  Grid2,
+  Button,
+  Link,
+  Alert,
+} from "@mui/material";
+import { Link as RouterLink } from "react-router";
+import { AuthLayout } from "../layout/AuthLayout";
+import { useForm } from "../../hooks";
+import { useDispatch, useSelector } from "react-redux";
+import { startCreatingUserWithEmailPassword } from "../../store/auth";
 
 const formData = {
-  email: '',
-  password: '',
-  displayName: ''
-}
+  email: "",
+  password: "",
+  displayName: "",
+};
 
 const formValidations = {
-  email: [(value) => value.includes('@'), 'El correo debe de tener una @'],
-  password: [(value) => value.length >= 6, 'La contraseña debe de tener más de 6 letras'],
-  displayName: [(value) => value.length >= 1, 'El nombre es obligatorio'],
-}
+  email: [(value) => value.includes("@"), "El correo debe de tener una @"],
+  password: [
+    (value) => value.length >= 6,
+    "La contraseña debe de tener más de 6 letras",
+  ],
+  displayName: [(value) => value.length >= 1, "El nombre es obligatorio"],
+};
 
 export const RegisterPage = () => {
-
   const dispatch = useDispatch();
 
   const [formSubmitted, setFormSubmitted] = useState(false);
 
-  const { status, errorMessage } = useSelector(state => state.auth);
-  const isCheckingAuthentication = useMemo(() => status === 'checking', [status]);
+  const { status, errorMessage } = useSelector((state) => state.auth);
+  const isCheckingAuthentication = useMemo(
+    () => status === "checking",
+    [status],
+  );
 
-  const { displayName, email, password, onInputChange, formState, isFormValid, emailValid,
-    passwordValid, displayNameValid } = useForm(formData, formValidations);
+  const {
+    displayName,
+    email,
+    password,
+    onInputChange,
+    formState,
+    isFormValid,
+    emailValid,
+    passwordValid,
+    displayNameValid,
+  } = useForm(formData, formValidations);
 
   const onSubmit = (event) => {
     event.preventDefault();
@@ -38,11 +59,14 @@ export const RegisterPage = () => {
     if (!isFormValid) return;
 
     dispatch(startCreatingUserWithEmailPassword(formState));
-  }
+  };
 
   return (
     <AuthLayout title="Crear Cuenta">
-      <form onSubmit={onSubmit} className="animate__animated animate__fadeIn animate__faster">
+      <form
+        onSubmit={onSubmit}
+        className="animate__animated animate__fadeIn animate__faster"
+      >
         <Grid2 container spacing={2}>
           <Grid2 size={{ xs: 12, md: 12 }}>
             <TextField
@@ -95,18 +119,23 @@ export const RegisterPage = () => {
 
         {/* New */}
         <Grid2 container spacing={2} sx={{ mt: 2 }}>
-          <Grid2 size={{ xs: 12, md: 12 }} display={!!errorMessage ? '' : 'none'}>
-            <Alert severity="error">
-              {errorMessage}
-            </Alert>
+          <Grid2
+            size={{ xs: 12, md: 12 }}
+            display={!!errorMessage ? "" : "none"}
+          >
+            <Alert severity="error">{errorMessage}</Alert>
           </Grid2>
 
           <Grid2 size={{ xs: 12, md: 12 }}>
-            <Button type="submit" variant="contained" fullWidth disabled={isCheckingAuthentication}>
+            <Button
+              type="submit"
+              variant="contained"
+              fullWidth
+              disabled={isCheckingAuthentication}
+            >
               Crear Cuenta
             </Button>
           </Grid2>
-
         </Grid2>
 
         <Grid2
@@ -116,18 +145,11 @@ export const RegisterPage = () => {
           sx={{ mt: 2 }}
         >
           <Typography sx={{ mr: 1 }}>¿Ya tienes cuenta?</Typography>
-          <Link
-            component={RouterLink}
-            color="inherit"
-            to="/auth/login"
-          >
+          <Link component={RouterLink} color="inherit" to="/auth/login">
             Ingresar
           </Link>
         </Grid2>
       </form>
-
     </AuthLayout>
-
-  )
-}
-
+  );
+};

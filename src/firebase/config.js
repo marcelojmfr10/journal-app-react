@@ -1,9 +1,7 @@
-
-
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore/lite';
+import { getAuth } from "firebase/auth";
+import { getFirestore } from "firebase/firestore/lite";
 import { getEnvironments } from "../helpers/getEnvironments";
 
 // TODO: Add SDKs for Firebase products that you want to use
@@ -38,7 +36,7 @@ const firebaseConfig = {
   projectId: VITE_FIREBASE_PROJECT_ID,
   storageBucket: VITE_FIREBASE_STORAGE_BUCKET,
   messagingSenderId: VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: VITE_FIREBASE_APP_ID
+  appId: VITE_FIREBASE_APP_ID,
 };
 
 // Initialize Firebase

@@ -1,14 +1,14 @@
-import { v2 as cloudinary } from 'cloudinary'
+import { v2 as cloudinary } from "cloudinary";
 import { fileUpload } from "../../src/helpers/fileUpload";
 
 cloudinary.config({
-    cloud_name: process.env.VITE_CLOUDINARY_CLOUD_NAME,
-    api_key: process.env.VITE_CLOUDINARY_API_KEY,
-    api_secret: process.env.VITE_CLOUDINARY_API_SECRET,
-    secure: true,
+  cloud_name: process.env.VITE_CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.VITE_CLOUDINARY_API_KEY,
+  api_secret: process.env.VITE_CLOUDINARY_API_SECRET,
+  secure: true,
 });
 
-describe('Pruebas en fileUpload', () => {
+describe("Pruebas en fileUpload", () => {
   // test('Debe de subir el archivo correctamente a cloudbinary', async() => {
   //   const imageUrl = 'https://t3.ftcdn.net/jpg/03/15/34/90/360_F_315349043_6ohfFyx37AFusCKZtGQtJR0jqUxhb25Y.jpg';
   //   const resp = await fetch(imageUrl);
@@ -25,10 +25,9 @@ describe('Pruebas en fileUpload', () => {
   //   console.log({resp2});
   // });
 
-  test('Debe de retornar null', async() => {
-    const file = new File([],'foto.jpg');
+  test("Debe de retornar null", async () => {
+    const file = new File([], "foto.jpg");
     const url = await fileUpload(file);
     expect(url).toBe(null);
   });
-
 });
