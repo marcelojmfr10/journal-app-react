@@ -1,17 +1,31 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { AuthUser } from "../../firebase/providers";
+
+export type AuthStatus = "checking" | "not-authenticated" | "authenticated";
+
+export interface AuthState {
+  status: AuthStatus;
+  uid: string | null;
+  email: string | null;
+  displayName: string | null;
+  photoURL: string | null;
+  errorMessage?: string | null;
+}
+
+const initialState: AuthState = {
+  status: "checking", //checking not-authenticated authenticated
+  uid: null,
+  email: null,
+  displayName: null,
+  photoURL: null,
+  errorMessage: null,
+};
 
 export const authSlice = createSlice({
   name: "auth",
-  initialState: {
-    status: "checking", //checking not-authenticated authenticated
-    uid: null,
-    email: null,
-    displayName: null,
-    photoURL: null,
-    errorMessage: null,
-  },
+  initialState,
   reducers: {
-    login: (state, { payload }) => {
+    login: (state, { payload }: PayloadAction<AuthUser>) => {
       state.status = "authenticated"; //checking not-authenticated authenticated
       state.uid = payload.uid;
       state.email = payload.email;
@@ -19,7 +33,10 @@ export const authSlice = createSlice({
       state.photoURL = payload.photoURL;
       state.errorMessage = null;
     },
-    logout: (state, { payload }) => {
+    logout: (
+      state,
+      { payload }: PayloadAction<{ errorMessage?: string } | undefined>,
+    ) => {
       state.status = "not-authenticated"; //checking not-authenticated authenticated
       state.uid = null;
       state.email = null;

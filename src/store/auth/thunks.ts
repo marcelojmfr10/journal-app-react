@@ -3,22 +3,28 @@ import {
   registerUserWithEmailPassword,
   loginWithEmailPassword,
   logoutFirebase,
+  type LoginCredentials,
+  type RegisterData,
 } from "../../firebase/providers";
 import { clearNotesLogout } from "../journal/journalSlice";
+import type { AppThunk } from "../store";
 import { checkingCredentials, login, logout } from "./";
 
-export const checkingAuthentication = (email, password) => {
+export const checkingAuthentication = (): AppThunk => {
   return async (dispatch) => {
     dispatch(checkingCredentials());
   };
 };
 
-export const startGoogleSignIn = () => {
+export const startGoogleSignIn = (): AppThunk => {
   return async (dispatch) => {
     dispatch(checkingCredentials());
 
     const result = await signInWithGoogle();
-    if (!result.ok) return dispatch(logout({ errorMessage: result.errorMessage }));
+    if (!result.ok) {
+      dispatch(logout({ errorMessage: result.errorMessage }));
+      return;
+    }
     // delete result.ok;
     dispatch(login(result));
   };
@@ -28,33 +34,46 @@ export const startCreatingUserWithEmailPassword = ({
   email,
   password,
   displayName,
-}) => {
+}: RegisterData): AppThunk => {
   return async (dispatch) => {
     dispatch(checkingCredentials());
 
-    const { ok, uid, photoURL, errorMessage } =
-      await registerUserWithEmailPassword({ email, password, displayName });
+    const result = await registerUserWithEmailPassword({
+      email,
+      password,
+      displayName,
+    });
 
-    if (!ok) return dispatch(logout({ errorMessage }));
+    if (!result.ok) {
+      dispatch(logout({ errorMessage: result.errorMessage }));
+      return;
+    }
 
+    const { uid, photoURL } = result;
     dispatch(login({ uid, displayName, email, photoURL }));
   };
 };
 
-export const startLoginWithEmailPassword = ({ email, password }) => {
+export const startLoginWithEmailPassword = ({
+  email,
+  password,
+}: LoginCredentials): AppThunk => {
   return async (dispatch) => {
     dispatch(checkingCredentials());
 
-    const { ok, uid, photoURL, displayName, errorMessage } =
-      await loginWithEmailPassword({ email, password });
+    const result = await loginWithEmailPassword({ email, password });
 
-    if (!ok) return dispatch(logout({ errorMessage }));
+    if (!result.ok) {
+      dispatch(logout({ errorMessage: result.errorMessage }));
+      return;
+    }
 
+    const { uid, photoURL, displayName } = result;
     dispatch(login({ uid, displayName, email, photoURL }));
   };
 };
 
-export const startLogout = () => {
+export const startLogout = (): AppThunk => {
   return async (dispatch) => {
     await logoutFirebase();
     dispatch(clearNotesLogout());

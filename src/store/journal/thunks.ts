@@ -9,16 +9,18 @@ import {
   setPhotosToActiveNote,
   setSaving,
   updateNote,
+  type Note,
 } from "./journalSlice";
+import type { AppThunk } from "../store";
 import { fileUpload, loadNotes } from "../../helpers";
 
-export const startNewNote = () => {
+export const startNewNote = (): AppThunk => {
   return async (dispatch, getState) => {
     dispatch(savingNewNote());
 
     const { uid } = getState().auth;
 
-    const newNote = {
+    const emptyNote: Omit<Note, "id"> = {
       title: "",
       body: "",
       date: new Date().getTime(),
@@ -26,16 +28,16 @@ export const startNewNote = () => {
     };
 
     const newDoc = doc(collection(FirebaseDB, `${uid}/journal/notes`));
-    const setDocResp = await setDoc(newDoc, newNote);
+    await setDoc(newDoc, emptyNote);
 
-    newNote.id = newDoc.id;
+    const newNote: Note = { ...emptyNote, id: newDoc.id };
 
     dispatch(addNewEmptyNote(newNote));
     dispatch(setActiveNote(newNote));
   };
 };
 
-export const startLoadingNotes = () => {
+export const startLoadingNotes = (): AppThunk => {
   return async (dispatch, getState) => {
     const { uid } = getState().auth;
 
@@ -46,29 +48,29 @@ export const startLoadingNotes = () => {
   };
 };
 
-export const startSaveNote = () => {
+export const startSaveNote = (): AppThunk => {
   return async (dispatch, getState) => {
-    dispatch(setSaving());
-
     const { uid } = getState().auth;
     const { active: note } = getState().journal;
+    if (!note) return;
 
-    const noteToFirestore = { ...note };
-    delete noteToFirestore.id;
+    dispatch(setSaving());
 
-    const docRef = doc(FirebaseDB, `${uid}/journal/notes/${note.id}`);
+    const { id, ...noteToFirestore } = note;
+
+    const docRef = doc(FirebaseDB, `${uid}/journal/notes/${id}`);
     await setDoc(docRef, noteToFirestore, { merge: true });
 
     dispatch(updateNote(note));
   };
 };
 
-export const startUploadingFiles = (files = []) => {
-  return async (dispatch, getState) => {
+export const startUploadingFiles = (files: FileList | File[] = []): AppThunk => {
+  return async (dispatch) => {
     dispatch(setSaving());
 
     // await fileUpload(files[0]);
-    const fileUploadPromises = [];
+    const fileUploadPromises: Promise<string | null>[] = [];
     for (const file of files) {
       fileUploadPromises.push(fileUpload(file));
     }
@@ -82,13 +84,14 @@ export const startUploadingFiles = (files = []) => {
   };
 };
 
-export const startDeletingNote = () => {
+export const startDeletingNote = (): AppThunk => {
   return async (dispatch, getState) => {
     const { uid } = getState().auth;
     const { active: note } = getState().journal;
+    if (!note) return;
 
     const docRef = doc(FirebaseDB, `${uid}/journal/notes/${note.id}`);
-    const resp = await deleteDoc(docRef);
+    await deleteDoc(docRef);
 
     dispatch(deleteNoteById(note.id));
   };
