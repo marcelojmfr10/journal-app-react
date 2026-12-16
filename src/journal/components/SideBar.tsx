@@ -12,12 +12,16 @@ import {
   Toolbar,
   Typography,
 } from "@mui/material";
-import { useSelector } from "react-redux";
+import { useAppSelector } from "../../hooks";
 import { SideBarItem } from "./SideBarItem";
 
-export const SideBar = ({ drawerWidth }) => {
-  const { displayName } = useSelector((state) => state.auth);
-  const { notes } = useSelector((state) => state.journal);
+interface Props {
+  drawerWidth: number;
+}
+
+export const SideBar = ({ drawerWidth }: Props) => {
+  const { displayName } = useAppSelector((state) => state.auth);
+  const { notes } = useAppSelector((state) => state.journal);
 
   return (
     <Box

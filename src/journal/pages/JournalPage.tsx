@@ -2,12 +2,12 @@ import { AddOutlined, MailOutline } from "@mui/icons-material";
 import { IconButton, Typography } from "@mui/material";
 import { JournalLayout } from "../layout/JournalLayout";
 import { NoteView, NothingSelectedView } from "../views";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector } from "../../hooks";
 import { startNewNote } from "../../store/journal/thunks";
 
 export const JournalPage = () => {
-  const dispatch = useDispatch();
-  const { isSaving, active } = useSelector((state) => state.journal);
+  const dispatch = useAppDispatch();
+  const { isSaving, active } = useAppSelector((state) => state.journal);
 
   const onClickNewNote = () => {
     dispatch(startNewNote());
@@ -15,7 +15,7 @@ export const JournalPage = () => {
 
   return (
     <JournalLayout>
-      {!!active ? <NoteView /> : <NothingSelectedView />}
+      {active ? <NoteView note={active} /> : <NothingSelectedView />}
 
       <IconButton
         disabled={isSaving}

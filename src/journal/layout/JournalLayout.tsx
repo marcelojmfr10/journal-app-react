@@ -1,9 +1,14 @@
+import type { ReactNode } from "react";
 import { Box, Toolbar } from "@mui/material";
 import { NavBar, SideBar } from "../components";
 
 const drawerWidth = 240;
 
-export const JournalLayout = ({ children }) => {
+interface Props {
+  children: ReactNode;
+}
+
+export const JournalLayout = ({ children }: Props) => {
   return (
     <Box
       sx={{ display: "flex" }}

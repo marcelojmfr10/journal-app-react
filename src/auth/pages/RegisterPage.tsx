@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import {
   Box,
   TextField,
@@ -10,8 +10,12 @@ import {
 } from "@mui/material";
 import { Link as RouterLink } from "react-router";
 import { AuthLayout } from "../layout/AuthLayout";
-import { useForm } from "../../hooks";
-import { useDispatch, useSelector } from "react-redux";
+import {
+  useAppDispatch,
+  useAppSelector,
+  useForm,
+  type FormValidations,
+} from "../../hooks";
 import { startCreatingUserWithEmailPassword } from "../../store/auth";
 
 const formData = {
@@ -20,7 +24,7 @@ const formData = {
   displayName: "",
 };
 
-const formValidations = {
+const formValidations: FormValidations<typeof formData> = {
   email: [(value) => value.includes("@"), "El correo debe de tener una @"],
   password: [
     (value) => value.length >= 6,
@@ -30,11 +34,11 @@ const formValidations = {
 };
 
 export const RegisterPage = () => {
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const [formSubmitted, setFormSubmitted] = useState(false);
 
-  const { status, errorMessage } = useSelector((state) => state.auth);
+  const { status, errorMessage } = useAppSelector((state) => state.auth);
   const isCheckingAuthentication = useMemo(
     () => status === "checking",
     [status],
@@ -52,7 +56,7 @@ export const RegisterPage = () => {
     displayNameValid,
   } = useForm(formData, formValidations);
 
-  const onSubmit = (event) => {
+  const onSubmit = (event: FormEvent) => {
     event.preventDefault();
     setFormSubmitted(true);
 
@@ -121,7 +125,7 @@ export const RegisterPage = () => {
         <Grid2 container spacing={2} sx={{ mt: 2 }}>
           <Grid2
             size={{ xs: 12, md: 12 }}
-            display={!!errorMessage ? "" : "none"}
+            display={errorMessage ? "" : "none"}
           >
             <Alert severity="error">{errorMessage}</Alert>
           </Grid2>

@@ -7,11 +7,15 @@ import {
   Toolbar,
   Typography,
 } from "@mui/material";
-import { useDispatch } from "react-redux";
+import { useAppDispatch } from "../../hooks";
 import { startLogout } from "../../store/auth";
 
-export const NavBar = ({ drawerWidth = 240 }) => {
-  const dispatch = useDispatch();
+interface Props {
+  drawerWidth?: number;
+}
+
+export const NavBar = ({ drawerWidth = 240 }: Props) => {
+  const dispatch = useAppDispatch();
 
   const onLogout = () => {
     dispatch(startLogout());
