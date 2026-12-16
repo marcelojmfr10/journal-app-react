@@ -73,7 +73,10 @@ export const startUploadingFiles = (files = []) => {
       fileUploadPromises.push(fileUpload(file));
     }
 
-    const photoUrls = await Promise.all(fileUploadPromises);
+    // fileUpload retorna null cuando falla la subida
+    const photoUrls = (await Promise.all(fileUploadPromises)).filter(
+      (url) => url !== null,
+    );
 
     dispatch(setPhotosToActiveNote(photoUrls));
   };
