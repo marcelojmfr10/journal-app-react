@@ -55,7 +55,7 @@ export const NoteView = () => {
   }, [messageSaved]);
 
   const onInputFileChange = ({ target }) => {
-    if (target.files === 0) return;
+    if (!target.files?.length) return;
 
     dispatch(startUploadingFiles(target.files));
   };
