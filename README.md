@@ -4,7 +4,7 @@ Diario personal con Firebase (auth y Firestore), Redux Toolkit y Material UI.
 
 ## Stack
 
-- React 18.2.0
+- React 19.3.1
 - Vite 6.2.0
 - Redux Toolkit 2.6.1
 - React Router 7.3.0
