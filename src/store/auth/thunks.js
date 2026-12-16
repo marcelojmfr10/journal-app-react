@@ -18,7 +18,7 @@ export const startGoogleSignIn = () => {
     dispatch(checkingCredentials());
 
     const result = await signInWithGoogle();
-    if (!result.ok) return dispatch(logout(result.errorMessage));
+    if (!result.ok) return dispatch(logout({ errorMessage: result.errorMessage }));
     // delete result.ok;
     dispatch(login(result));
   };

@@ -46,7 +46,7 @@ describe("Pruebas en authThunks", () => {
     await startGoogleSignIn()(dispatch);
 
     expect(dispatch).toHaveBeenCalledWith(checkingCredentials());
-    expect(dispatch).toHaveBeenCalledWith(logout(loginData.errorMessage));
+    expect(dispatch).toHaveBeenCalledWith(logout({ errorMessage: loginData.errorMessage }));
   });
 
   test("startLoginWithEmailPassword debe de llamar checkingCredentials y login", async () => {
