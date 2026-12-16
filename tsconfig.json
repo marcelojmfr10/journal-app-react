@@ -10,7 +10,6 @@
 
     "strict": true,
     "noEmit": true,
-    "allowJs": true,
     "verbatimModuleSyntax": true,
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true
