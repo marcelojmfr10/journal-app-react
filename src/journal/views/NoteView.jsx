@@ -46,7 +46,7 @@ export const NoteView = () => {
     dispatch(startSaveNote());
   };
 
-  const fileInputRef = useRef();
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     if (messageSaved.length > 0) {
