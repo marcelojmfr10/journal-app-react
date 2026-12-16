@@ -1,4 +1,4 @@
-export const fileUpload = async (file) => {
+export const fileUpload = async (file?: File | null): Promise<string | null> => {
   // if (!file) throw new Error('No tenemos ningún archivo a subir');
   if (!file) return null;
 
@@ -15,10 +15,10 @@ export const fileUpload = async (file) => {
 
     if (!resp.ok) throw new Error("No se pudo subir imagen");
 
-    const cloudResponse = await resp.json();
+    const cloudResponse: { secure_url: string } = await resp.json();
 
     return cloudResponse.secure_url;
-  } catch (error) {
+  } catch {
     // console.log(error);
     // throw new Error(error.message);
     return null;

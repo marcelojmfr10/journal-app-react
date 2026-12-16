@@ -19,50 +19,56 @@ import { demoUser } from "../../fixtures/authFixtures";
 
 jest.mock("../../../src/firebase/providers");
 
+const mockSignInWithGoogle = jest.mocked(signInWithGoogle);
+const mockLoginWithEmailPassword = jest.mocked(loginWithEmailPassword);
+
 describe("Pruebas en authThunks", () => {
   const dispatch = jest.fn();
+  const getState = jest.fn();
 
   beforeEach(() => jest.clearAllMocks());
 
   test("Debe de invocar el checkingCredentials", async () => {
-    await checkingAuthentication()(dispatch);
+    await checkingAuthentication()(dispatch, getState, undefined);
     expect(dispatch).toHaveBeenCalledWith(checkingCredentials());
   });
 
   test("startGoogleSignIn debe de llamar checkingCredentials y login", async () => {
-    const loginData = { ok: true, ...demoUser };
-    await signInWithGoogle.mockResolvedValue(loginData);
+    const loginData = { ok: true as const, ...demoUser };
+    mockSignInWithGoogle.mockResolvedValue(loginData);
 
-    await startGoogleSignIn()(dispatch);
+    await startGoogleSignIn()(dispatch, getState, undefined);
 
     expect(dispatch).toHaveBeenCalledWith(checkingCredentials());
     expect(dispatch).toHaveBeenCalledWith(login(loginData));
   });
 
   test("startGoogleSignIn debe de llamar checkingCredentials y logout - error", async () => {
-    const loginData = { ok: false, errorMessage: "un error en google" };
-    await signInWithGoogle.mockResolvedValue(loginData);
+    const loginData = { ok: false as const, errorMessage: "un error en google" };
+    mockSignInWithGoogle.mockResolvedValue(loginData);
 
-    await startGoogleSignIn()(dispatch);
+    await startGoogleSignIn()(dispatch, getState, undefined);
 
     expect(dispatch).toHaveBeenCalledWith(checkingCredentials());
-    expect(dispatch).toHaveBeenCalledWith(logout(loginData.errorMessage));
+    expect(dispatch).toHaveBeenCalledWith(
+      logout({ errorMessage: loginData.errorMessage }),
+    );
   });
 
   test("startLoginWithEmailPassword debe de llamar checkingCredentials y login", async () => {
-    const loginData = { ok: true, ...demoUser };
-    const formData = { email: demoUser.email, password: "123456" };
+    const loginData = { ok: true as const, ...demoUser };
+    const formData = { email: "demo@google.com", password: "123456" };
 
-    await loginWithEmailPassword.mockResolvedValue(loginData);
+    mockLoginWithEmailPassword.mockResolvedValue(loginData);
 
-    await startLoginWithEmailPassword(formData)(dispatch);
+    await startLoginWithEmailPassword(formData)(dispatch, getState, undefined);
 
     expect(dispatch).toHaveBeenCalledWith(checkingCredentials());
     expect(dispatch).toHaveBeenCalledWith(login({ ...demoUser }));
   });
 
   test("startLogout debe de llamar logoutFirebase, clearNotes y logout", async () => {
-    await startLogout()(dispatch);
+    await startLogout()(dispatch, getState, undefined);
 
     expect(logoutFirebase).toHaveBeenCalled();
     expect(dispatch).toHaveBeenCalledWith(clearNotesLogout());

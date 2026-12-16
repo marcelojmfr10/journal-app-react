@@ -11,26 +11,26 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import React, { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, type ChangeEvent } from "react";
 import { ImageGallery } from "../components";
-import { useForm } from "../../hooks/useForm";
-import { useDispatch, useSelector } from "react-redux";
+import { useAppDispatch, useAppSelector, useForm } from "../../hooks";
 import {
   setActiveNote,
   startDeletingNote,
   startSaveNote,
   startUploadingFiles,
+  type Note,
 } from "../../store/journal";
 import Swal from "sweetalert2";
 import "sweetalert2/dist/sweetalert2.css";
 
-export const NoteView = () => {
-  const dispatch = useDispatch();
-  const {
-    active: note,
-    messageSaved,
-    isSaving,
-  } = useSelector((state) => state.journal);
+interface Props {
+  note: Note;
+}
+
+export const NoteView = ({ note }: Props) => {
+  const dispatch = useAppDispatch();
+  const { messageSaved, isSaving } = useAppSelector((state) => state.journal);
   const { body, title, date, onInputChange, formState } = useForm(note);
 
   const dateString = useMemo(() => {
@@ -40,13 +40,13 @@ export const NoteView = () => {
 
   useEffect(() => {
     dispatch(setActiveNote(formState));
-  }, [formState]);
+  }, [dispatch, formState]);
 
   const onSaveNote = () => {
     dispatch(startSaveNote());
   };
 
-  const fileInputRef = useRef(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (messageSaved.length > 0) {
@@ -54,8 +54,8 @@ export const NoteView = () => {
     }
   }, [messageSaved]);
 
-  const onInputFileChange = ({ target }) => {
-    if (target.files === 0) return;
+  const onInputFileChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
+    if (!target.files?.length) return;
 
     dispatch(startUploadingFiles(target.files));
   };
@@ -78,7 +78,7 @@ export const NoteView = () => {
         <IconButton
           color="primary"
           disabled={isSaving}
-          onClick={() => fileInputRef.current.click()}
+          onClick={() => fileInputRef.current?.click()}
         >
           <UploadOutlined />
         </IconButton>

@@ -16,7 +16,7 @@ describe("Pruebas en journalThunks", () => {
     const uid = "TEST-UID";
     getState.mockReturnValue({ auth: { uid } });
 
-    await startNewNote()(dispatch, getState);
+    await startNewNote()(dispatch, getState, undefined);
 
     expect(dispatch).toHaveBeenCalledWith(savingNewNote());
     expect(dispatch).toHaveBeenCalledWith(
@@ -43,7 +43,7 @@ describe("Pruebas en journalThunks", () => {
     const collectionRef = collection(FirebaseDB, `${uid}/journal/notes`);
     const docs = await getDocs(collectionRef);
 
-    const deletePromises = [];
+    const deletePromises: Promise<void>[] = [];
     docs.forEach((doc) => deletePromises.push(deleteDoc(doc.ref)));
 
     await Promise.all(deletePromises);

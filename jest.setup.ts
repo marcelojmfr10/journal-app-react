@@ -1,10 +1,11 @@
 // En caso de necesitar la implementación del FetchAPI
 import 'whatwg-fetch'; // <-- yarn add whatwg-fetch
 import { TextEncoder, TextDecoder } from 'util';
+import dotenv from 'dotenv';
 
 Object.assign(global, { TextDecoder, TextEncoder });
 
-require('dotenv').config({
+dotenv.config({
     path: '.env.test'
 });
 

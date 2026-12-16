@@ -3,11 +3,8 @@ import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
 import { LoginPage } from "../../../src/auth/pages/LoginPage";
 import { authSlice } from "../../../src/store/auth/authSlice";
-import {
-  startGoogleSignIn,
-  startLoginWithEmailPassword,
-} from "../../../src/store/auth/thunks";
 import { MemoryRouter } from "react-router";
+import type { LoginCredentials } from "../../../src/firebase/providers";
 import { notAuthenticatedState } from "../../fixtures/authFixtures";
 
 //! funciona comentando la línea de importación del ícono de google
@@ -16,14 +13,14 @@ const mockStartLoginWithEmailPassword = jest.fn();
 
 jest.mock("../../../src/store/auth", () => ({
   startGoogleSignIn: () => mockStartGoogleSigIn,
-  startLoginWithEmailPassword: ({ email, password }) => {
+  startLoginWithEmailPassword: ({ email, password }: LoginCredentials) => {
     return () => mockStartLoginWithEmailPassword({ email, password });
   },
 }));
 
 jest.mock("react-redux", () => ({
   ...jest.requireActual("react-redux"),
-  useDispatch: () => (fn) => fn(),
+  useDispatch: () => (fn: () => unknown) => fn(),
 }));
 
 const store = configureStore({

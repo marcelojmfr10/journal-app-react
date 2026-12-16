@@ -7,9 +7,35 @@ import {
 } from "firebase/auth";
 import { FirebaseAuth } from "./config";
 
+export interface AuthUser {
+  uid: string;
+  email: string | null;
+  displayName: string | null;
+  photoURL: string | null;
+}
+
+interface AuthFailure {
+  ok: false;
+  errorMessage: string;
+}
+
+export type AuthResult<User = AuthUser> = ({ ok: true } & User) | AuthFailure;
+
+export interface LoginCredentials {
+  email: string;
+  password: string;
+}
+
+export interface RegisterData extends LoginCredentials {
+  displayName: string;
+}
+
+const getErrorMessage = (error: unknown) =>
+  error instanceof Error ? error.message : String(error);
+
 const googleProvider = new GoogleAuthProvider();
 
-export const signInWithGoogle = async () => {
+export const signInWithGoogle = async (): Promise<AuthResult> => {
   try {
     const result = await signInWithPopup(FirebaseAuth, googleProvider);
     // const credentials = GoogleAuthProvider.credentialFromResult(result);
@@ -24,12 +50,9 @@ export const signInWithGoogle = async () => {
     };
   } catch (error) {
     // Handle Errors here.
-    const errorCode = error.code;
-    const errorMessage = error.message;
-
     return {
       ok: false,
-      errorMessage,
+      errorMessage: getErrorMessage(error),
     };
   }
 };
@@ -38,7 +61,7 @@ export const registerUserWithEmailPassword = async ({
   email,
   password,
   displayName,
-}) => {
+}: RegisterData): Promise<AuthResult> => {
   try {
     const resp = await createUserWithEmailAndPassword(
       FirebaseAuth,
@@ -48,7 +71,7 @@ export const registerUserWithEmailPassword = async ({
     const { uid, photoURL } = resp.user;
 
     // actualizar el displayName en firebase
-    await updateProfile(FirebaseAuth.currentUser, {
+    await updateProfile(resp.user, {
       displayName,
     });
 
@@ -62,12 +85,15 @@ export const registerUserWithEmailPassword = async ({
   } catch (error) {
     return {
       ok: false,
-      errorMessage: error.message,
+      errorMessage: getErrorMessage(error),
     };
   }
 };
 
-export const loginWithEmailPassword = async ({ email, password }) => {
+export const loginWithEmailPassword = async ({
+  email,
+  password,
+}: LoginCredentials): Promise<AuthResult<Omit<AuthUser, "email">>> => {
   try {
     const resp = await signInWithEmailAndPassword(
       FirebaseAuth,
@@ -85,7 +111,7 @@ export const loginWithEmailPassword = async ({ email, password }) => {
   } catch (error) {
     return {
       ok: false,
-      errorMessage: error.message,
+      errorMessage: getErrorMessage(error),
     };
   }
 };

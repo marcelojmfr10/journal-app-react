@@ -1,5 +1,4 @@
-import { useMemo } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useMemo, type FormEvent } from "react";
 import { Link as RouterLink } from "react-router";
 // import { Google } from "@mui/icons-material"
 import {
@@ -12,9 +11,8 @@ import {
   Alert,
 } from "@mui/material";
 import { AuthLayout } from "../layout/AuthLayout";
-import { useForm } from "../../hooks";
+import { useAppDispatch, useAppSelector, useForm } from "../../hooks";
 import {
-  checkingAuthentication,
   startGoogleSignIn,
   startLoginWithEmailPassword,
 } from "../../store/auth";
@@ -25,15 +23,15 @@ const formData = {
 };
 
 export const LoginPage = () => {
-  const { status, errorMessage } = useSelector((state) => state.auth);
+  const { status, errorMessage } = useAppSelector((state) => state.auth);
 
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
 
   const { email, password, onInputChange } = useForm(formData);
 
   const isAuthenticating = useMemo(() => status === "checking", [status]);
 
-  const onSubmit = (event) => {
+  const onSubmit = (event: FormEvent) => {
     event.preventDefault();
 
     dispatch(startLoginWithEmailPassword({ email, password }));
@@ -90,7 +88,7 @@ export const LoginPage = () => {
         <Grid2 container spacing={2} sx={{ mt: 2 }}>
           <Grid2
             size={{ xs: 12, md: 12 }}
-            display={!!errorMessage ? "" : "none"}
+            display={errorMessage ? "" : "none"}
           >
             <Alert severity="error">{errorMessage}</Alert>
           </Grid2>

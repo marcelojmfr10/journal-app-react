@@ -5,6 +5,7 @@ Diario personal con Firebase (auth y Firestore), Redux Toolkit y Material UI.
 ## Stack
 
 - React 19.3.1
+- TypeScript 6.0.3
 - Vite 6.2.0
 - Redux Toolkit 2.6.1
 - React Router 7.3.0
@@ -19,7 +20,8 @@ Gestor de paquetes: `yarn`.
 | Comando | Ejecuta |
 |---|---|
 | `yarn dev` | `vite` |
-| `yarn build` | `vite build` |
+| `yarn build` | `tsc --noEmit && vite build` |
+| `yarn typecheck` | `tsc --noEmit` |
 | `yarn lint` | `eslint .` |
 | `yarn preview` | `vite preview` |
 | `yarn test` | `jest --watchAll` |
@@ -41,7 +43,9 @@ Gestor de paquetes: `yarn`.
 
 ## Convenciones
 
-- JSX en JavaScript, componentes funcionales con named exports.
+- TypeScript estricto (`.ts`/`.tsx`), componentes funcionales con named exports.
+- Usar `useAppDispatch` y `useAppSelector` (`src/hooks/useStore.ts`) en lugar de los hooks de `react-redux`.
+- Tipar los thunks con `AppThunk` e importar los tipos del store con `import type`.
 - Tests con Jest + Testing Library en `tests/` replicando `src/`.
 - Efectos secundarios en thunks.
 

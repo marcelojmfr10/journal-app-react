@@ -1,6 +1,12 @@
+import type { ReactNode } from "react";
 import { Box, Typography } from "@mui/material";
 
-export const AuthLayout = ({ children, title = "" }) => {
+interface Props {
+  children: ReactNode;
+  title?: string;
+}
+
+export const AuthLayout = ({ children, title = "" }: Props) => {
   return (
     <Box
       component="main"

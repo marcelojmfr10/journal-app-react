@@ -1,4 +1,7 @@
-export const initialState = {
+import type { AuthUser } from "../../src/firebase/providers";
+import type { AuthState } from "../../src/store/auth/authSlice";
+
+export const initialState: AuthState = {
   status: "checking", //checking not-authenticated authenticated
   uid: null,
   email: null,
@@ -7,7 +10,7 @@ export const initialState = {
   errorMessage: null,
 };
 
-export const authenticatedState = {
+export const authenticatedState: AuthState = {
   status: "authenticated", //checking not-authenticated authenticated
   uid: "123abc",
   email: "demo@google.com",
@@ -16,7 +19,7 @@ export const authenticatedState = {
   errorMessage: null,
 };
 
-export const notAuthenticatedState = {
+export const notAuthenticatedState: AuthState = {
   status: "not-authenticated", //checking not-authenticated authenticated
   uid: null,
   email: null,
@@ -25,7 +28,7 @@ export const notAuthenticatedState = {
   errorMessage: null,
 };
 
-export const demoUser = {
+export const demoUser: AuthUser = {
   uid: "123abc",
   email: "demo@google.com",
   displayName: "Demo User",

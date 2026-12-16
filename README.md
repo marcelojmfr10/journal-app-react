@@ -5,6 +5,7 @@ Diario personal con Firebase (auth y Firestore), Redux Toolkit y Material UI.
 ## Stack
 
 - React 19.3.1
+- TypeScript 6.0.3
 - Vite 6.2.0
 - Redux Toolkit 2.6.1
 - React Router 7.3.0
@@ -52,7 +53,8 @@ Definidas a partir de `.env.template`:
 | Comando | Ejecuta |
 |---|---|
 | `yarn dev` | `vite` |
-| `yarn build` | `vite build` |
+| `yarn build` | `tsc --noEmit && vite build` |
+| `yarn typecheck` | `tsc --noEmit` |
 | `yarn lint` | `eslint .` |
 | `yarn preview` | `vite preview` |
 | `yarn test` | `jest --watchAll` |

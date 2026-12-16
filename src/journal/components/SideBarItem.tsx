@@ -6,12 +6,18 @@ import {
   ListItemText,
   Stack,
 } from "@mui/material";
-import React, { useMemo } from "react";
-import { setActiveNote } from "../../store/journal";
-import { useDispatch } from "react-redux";
+import { useMemo } from "react";
+import { useAppDispatch } from "../../hooks";
+import { setActiveNote, type Note } from "../../store/journal";
 
-export const SideBarItem = ({ title = "", body, id, date, imageUrls = [] }) => {
-  const dispatch = useDispatch();
+export const SideBarItem = ({
+  title = "",
+  body,
+  id,
+  date,
+  imageUrls = [],
+}: Note) => {
+  const dispatch = useAppDispatch();
 
   const onClickNote = () => {
     dispatch(setActiveNote({ title, body, id, date, imageUrls }));
