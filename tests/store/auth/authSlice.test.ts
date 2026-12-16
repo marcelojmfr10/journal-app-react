@@ -12,7 +12,7 @@ import {
 
 describe("Pruebas en authSlice", () => {
   test("Debe de regresar el estado inicial y llamarse auth", () => {
-    const state = authSlice.reducer(initialState, {});
+    const state = authSlice.reducer(initialState, { type: "" });
     expect(authSlice.name).toBe("auth");
     expect(state).toEqual(initialState);
   });
